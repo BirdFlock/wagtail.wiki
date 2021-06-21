@@ -11,9 +11,11 @@
 
 ## 里程碑
 
-* Step one: To enable ambari and HDP to support on arm and Kylin/uos OS
-* Step two: To improve the interaction by optimizing the web UI and module
-* Step three: To make other components into ambari custom services
+我们最终希望能够在ambari管理系统和HDP的基础上进行页面以及后台优化。在此之前，我们首先希望原有的ambari-server和HDP能支持在pk，pu，kk，ku平台上运行，所以有如下几项工作需要完成：
+
+* 适配支持arm平台的麒麟和UOS操作系统的安装源
+* 拓展ambari支持的服务组件，制作对应服务组件的RPM/DEB安装包
+* 拓展ambari支持的服务组件，开发对应服务组件的service插件以及脚本
 
 ## 展示
 
@@ -21,33 +23,33 @@
 
 ### Quick start
 
-源配置：
+RPM源配置：
 
 ```
 vi /etc/yum.repos.d/ambari.repo
 [ambari-2.7.4.0]
 name=ambari-2.7.4.0
-baseurl=http://10.20.103.54:8001/ambari/
+baseurl=http://xxxxx/ambari/
 gpgcheck=0
-gpgkey=http://10.20.103.54:8001/ambari/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins
+gpgkey=http://xxxxx/ambari/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins
 enabled=1
 priority=1
 
 vi /etc/yum.repos.d/hdp.repo
 [HDP-3.1.4.0]
 name=Hortonworks Data Platform Version - HDP-3.1.4.0
-baseurl=http://10.20.103.54:8001/hdp/
+baseurl=http://xxxxx/hdp/
 gpgcheck=0
-gpgkey=http://10.20.103.54:8001/hdp/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins
+gpgkey=http://xxxxx/hdp/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins
 enabled=1
 priority=1
 
 vi /etc/yum.repos.d/hdp-util.repo
 [HDP-UTILS-1.1.0.22]
 name=Hortonworks Data Platform Version - HDP-UTILS-1.1.0.22
-baseurl=http://10.20.103.54:8001/hdp-utils/
+baseurl=http://xxxxx/hdp-utils/
 gpgcheck=0
-gpgkey=http://10.20.103.54:8001/hdp-utils/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins
+gpgkey=http://xxxxx/hdp-utils/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins
 enabled=1
 priority=1
 
